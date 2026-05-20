@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>توب كار | Top Car - معرض سيارات في ليبيا</title>
+    
+    <!-- Font Awesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- خطوط Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --white: #ffffff;
+            --black: #0a0a0a;
+            --gray-50: #fafafa;
+            --gray-100: #f5f5f5;
+            --gray-200: #e5e5e5;
+            --gray-300: #d4d4d4;
+            --gray-400: #a3a3a3;
+            --gray-500: #737373;
+            --gray-600: #525252;
+            --gray-700: #404040;
+            --gray-800: #262626;
+            --gray-900: #171717;
+            --whatsapp: #25D366;
+            --facebook: #1877F2;
+            --instagram: #E4405F;
+            --google-maps: #4285F4;
+            --gold: #c9a96e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--white);
+            color: var(--black);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== تأثيرات ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* ===== الشريط العلوي ===== */
+        .top-bar {
+            background: var(--black);
+            color: var(--white);
+            padding: 12px 0;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .top-bar a {
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s;
+            margin: 0 8px;
+        }
+
+        .top-bar a:hover {
+            opacity: 0.8;
+        }
+
+        .top-bar .contact-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .top-bar .contact-info span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .top-bar .contact-info i {
+            font-size: 1rem;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: var(--white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--gray-200);
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+
+        .logo-placeholder {
+            width: 60px;
+            height: 60px;
+            background: var(--black);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.8rem;
+            font-weight: 900;
+            font-family: 'Playfair Display', serif;
+            transition: all 0.3s;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text .main {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--black);
+            letter-spacing: 2px;
+            line-height: 1;
+        }
+
+        .logo-text .sub {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            color: var(--gray-700);
+            text-decoration: none;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            padding: 8px 0;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--black);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--black);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+            right: auto;
+            left: 0;
+        }
+
+        .nav-links a.active {
+            color: var(--black);
+            font-weight: 700;
+        }
+
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: 2px solid var(--black);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 8px 15px;
+            color: var(--black);
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .menu-toggle:hover {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        /* ===== زر ===== */
+        .btn {
+            display: inline-block;
+            background: var(--black);
+            color: var(--white);
+            padding: 14px 35px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            letter-spacing: 1px;
+            border: 2px solid var(--black);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .btn:hover {
+            background: var(--white);
+            color: var(--black);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--black);
+        }
+
+        .btn-outline:hover {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        /* ===== عنوان الأقسام ===== */
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1.5rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--black);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray-500);
+            font-size: 1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 3rem;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            padding: 6rem 0;
+            background: var(--gray-50);
+            text-align: center;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--gray-600);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .hero .btn {
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        /* ===== من نحن ===== */
+        .about {
+            padding: 6rem 0;
+            background: var(--white);
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-content p {
+            font-size: 1.15rem;
+            color: var(--gray-700);
+            line-height: 2;
+            margin-bottom: 2rem;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 2rem;
+            border: 1px solid var(--gray-200);
+            transition: all 0.3s;
+        }
+
+        .feature-item:hover {
+            border-color: var(--black);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .feature-item i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--black);
+        }
+
+        .feature-item h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* ===== هدفنا ===== */
+        .mission {
+            padding: 6rem 0;
+            background: var(--gray-50);
+            border-top: 1px solid var(--gray-200);
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .mission-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .mission-content p {
+            font-size: 1.2rem;
+            color: var(--gray-700);
+            line-height: 2;
+        }
+
+        .mission-values {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .value-card {
+            background: var(--white);
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid var(--gray-300);
+            transition: all 0.3s;
+        }
+
+        .value-card:hover {
+            border-color: var(--black);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .value-card .icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .value-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* ===== المعرض ===== */
+        .gallery {
+            padding: 6rem 0;
+            background: var(--white);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            background: var(--gray-100);
+            border: 1px solid var(--gray-200);
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.06);
+        }
+
+        .gallery-item:hover {
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+            border-color: var(--black);
+        }
+
+        .gallery-item .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+            padding: 2rem 1rem;
+            color: var(--white);
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover .overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-item .overlay h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+        }
+
+        .gallery-item .placeholder-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: var(--gray-400);
+        }
+
+        .gallery-item .placeholder-content i {
+            font-size: 3rem;
+            margin-bottom: 0.8rem;
+        }
+
+        /* ===== تواصل معنا ===== */
+        .contact {
+            padding: 6rem 0;
+            background: var(--gray-50);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .contact-card {
+            background: var(--white);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            border: 1px solid var(--gray-200);
+            transition: all 0.4s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border-color: var(--black);
+        }
+
+        .contact-card .icon-wrapper {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .icon-whatsapp {
+            background: rgba(37, 211, 102, 0.1);
+            color: var(--whatsapp);
+        }
+
+        .icon-facebook {
+            background: rgba(24, 119, 242, 0.1);
+            color: var(--facebook);
+        }
+
+        .icon-instagram {
+            background: rgba(228, 64, 95, 0.1);
+            color: var(--instagram);
+        }
+
+        .icon-phone {
+            background: rgba(0, 0, 0, 0.05);
+            color: var(--black);
+        }
+
+        .icon-email {
+            background: rgba(0, 0, 0, 0.05);
+            color: var(--black);
+        }
+
+        .icon-maps {
+            background: rgba(66, 133, 244, 0.1);
+            color: var(--google-maps);
+        }
+
+        .contact-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--black);
+        }
+
+        .contact-card a, .contact-card .info-text {
+            color: var(--gray-600);
+            text-decoration: none;
+            font-size: 0.95rem;
+            word-break: break-all;
+            transition: color 0.3s;
+        }
+
+        .contact-card a:hover {
+            color: var(--black);
+            text-decoration: underline;
+        }
+
+        .contact-card .btn-small {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 8px 20px;
+            border: 2px solid var(--black);
+            color: var(--black);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+
+        .contact-card .btn-small:hover {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--black);
+            color: var(--gray-400);
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--white);
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .footer-col p, .footer-col a {
+            color: var(--gray-500);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.7rem;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .footer-col a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--gray-800);
+            padding-top: 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom strong {
+            color: var(--white);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .top-bar .container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .top-bar .contact-info {
+                justify-content: center;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                right: 0;
+                left: 0;
+                background: var(--white);
+                flex-direction: column;
+                padding: 1.5rem;
+                gap: 1rem;
+                border-bottom: 3px solid var(--black);
+                box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .hero, .about, .mission, .gallery, .contact {
+                padding: 4rem 0;
+            }
+
+            .logo-placeholder {
+                width: 45px;
+                height: 45px;
+                font-size: 1.3rem;
+            }
+
+            .logo-text .main {
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .btn {
+                padding: 12px 25px;
+                font-size: 0.9rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-features, .mission-values, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== الشريط العلوي (مكان الإيميل وخدمة العملاء) ===== -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="contact-info">
+                <span><i class="fas fa-phone"></i> خدمة العملاء: 00218 91 000 0000</span>
+                <!-- TODO: استبدل البريد الإلكتروني بالإيميل الحقيقي -->
+                <span><i class="fas fa-envelope"></i> <a href="mailto:info@topcar.ly">info@topcar.ly</a></span>
+            </div>
+            <div>
+                <span><i class="fas fa-map-marker-alt"></i> طرابلس، ليبيا - طريق المطار</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== HEADER ===== -->
+    <header id="header">
+        <div class="container header-inner">
+            <a href="#" class="logo-wrapper">
+                <!-- TODO: استبدل هذا المكان بشعارك (يمكنك وضع img بدلاً من div) -->
+                <!-- مثال: <img src="logo.png" alt="شعار توب كار" width="60" height="60"> -->
+                <div class="logo-placeholder">TC</div>
+                <div class="logo-text">
+                    <span class="main">TOP CAR</span>
+                    <span class="sub">توب كار</span>
+                </div>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="القائمة">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">الرئيسية</a></li>
+                <li><a href="#gallery">المعرض</a></li>
+                <li><a href="#about">من نحن</a></li>
+                <li><a href="#mission">هدفنا</a></li>
+                <li><a href="#contact">تواصل معنا</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- ===== الرئيسية (HERO) ===== -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>الفخامة تبدأ من هنا</h1>
+            <p>معرض توب كار في طرابلس - ليبيا. وجهتك الأولى لاقتناء أفخم السيارات الرياضية والفاخرة بأسعار تنافسية وخدمة استثنائية.</p>
+            <a href="#gallery" class="btn">تصفح المعرض</a>
+        </div>
+    </section>
+
+    <!-- ===== من نحن ===== -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">من نحن</h2>
+            <p class="section-subtitle">• تعرف علينا •</p>
+            <div class="about-content">
+                <p>
+                    معرض <strong>توب كار</strong> هو أحد أبرز معارض السيارات الفاخرة في <strong>طرابلس، ليبيا</strong>.
+                    تأسس المعرض على أيدي خبراء في مجال السيارات، لنقدم لعملائنا تجربة فريدة تجمع بين الجودة العالية
+                    والخدمة المتميزة. نستورد أفضل السيارات من الأسواق العالمية ونضمن لك الشفافية والمصداقية في كل تعامل.
+                </p>
+                <div class="about-features">
+                    <div class="feature-item">
+                        <i class="fas fa-medal"></i>
+                        <h3>خبرة واسعة</h3>
+                        <p>أكثر من 10 سنوات في سوق السيارات الليبي</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-handshake"></i>
+                        <h3>مصداقية</h3>
+                        <p>شفافية كاملة في جميع معاملاتنا</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-star"></i>
+                        <h3>جودة عالية</h3>
+                        <p>نختار أفضل السيارات لعملائنا</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== هدفنا ===== -->
+    <section class="mission" id="mission">
+        <div class="container">
+            <h2 class="section-title">هدفنا</h2>
+            <p class="section-subtitle">• رؤيتنا ورسالتنا •</p>
+            <div class="mission-content">
+                <p>
+                    نسعى لأن نكون <strong>الخيار الأول</strong> لعشاق السيارات الفاخرة في ليبيا،
+                    من خلال تقديم أفضل السيارات بأعلى معايير الجودة وأفضل الأسعار التنافسية.
+                    نهدف إلى بناء علاقة ثقة طويلة الأمد مع عملائنا الكرام.
+                </p>
+                <div class="mission-values">
+                    <div class="value-card">
+                        <div class="icon">🎯</div>
+                        <h4>رؤيتنا</h4>
+                        <p>أن نكون المعرض الرائد في ليبيا للسيارات الفاخرة</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="icon">🤝</div>
+                        <h4>رسالتنا</h4>
+                        <p>تقديم تجربة شراء استثنائية لعملائنا بكل أمانة واحترافية</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="icon">💎</div>
+                        <h4>قيمنا</h4>
+                        <p>الجودة، المصداقية، والالتزام بخدمة العملاء</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== المعرض (8 صور) ===== -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <h2 class="section-title">معرض السيارات</h2>
+            <p class="section-subtitle">• أحدث السيارات المتوفرة •</p>
+            
+            <!-- 
+                ============================================================
+                تعليمات وضع الصور:
+                يوجد 8 أماكن للصور أدناه.
+                استبدل src="..." بمسار الصورة الفعلية لكل سيارة.
+                يمكنك أيضاً تعديل النص داخل overlay (اسم السيارة والموديل).
+                ============================================================
+            -->
+            <div class="gallery-grid">
+                <!-- صورة 1 -->
+                <div class="gallery-item">
+                    <!-- TODO: استبدل src بمسار الصورة الأولى -->
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23e8e8e8'/%3E%3Ctext x='200' y='155' font-size='18' fill='%23999' text-anchor='middle' font-family='Cairo'%3Eصورة سيارة 1%3C/text%3E%3C/svg%3E" alt="سيارة 1" loading="lazy">
+                    <div class="overlay">
+                        <h4>مرسيدس بنز</h4>
+                        <p>S-Class 2025</p>
+                    </div>
+                </div>
+
+                <!-- صورة 2 -->
+                <div class="gallery-item">
+                    <!-- TODO: استبدل src بمسار الصورة الثانية -->
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23e0e0e0'/%3E%3Ctext x='200' y='155' font-size='18' fill='%23999' text-anchor='middle' font-family='Cairo'%3Eصورة سيارة 2%3C/text%3E%3C/svg%3E" alt="سيارة 2" loading="lazy">
+                    <div class="overlay">
+                        <h4>بي إم دبليو</h4>
+                        <p>X6 M 2025</p>
+                    </div>
+                </div>
+
+                <!-- صورة 3 -->
+                <div class="gallery-item">
+                    <!-- TODO: استبدل src بمسار الصورة الثالثة -->
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23d8d8d8'/%3E%3Ctext x='200' y='155' font-size='18' fill='%23999' text-anchor='middle' font-family='Cairo'%3Eصورة سيارة 3%3C/text%3E%3C/svg%3E" alt="سيارة 3" loading="lazy">
+                    <div class="overlay">
+                        <h4>أودي</h4>
+                        <p>RS7 2025</p>
+                    </div>
+                </div>
+
+                <!-- صورة 4 -->
+                <div class="gallery-item">
+                    <!-- TODO: استبدل src بمسار الصورة الرابعة -->
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23d0d0d0'/%3E%3Ctext x='200' y='155' font-size='18' fill='%23999' text-anchor='middle' font-family='Cairo'%3Eصورة سيارة 4%3C/text%3E%3C/svg%3E" alt="سيارة 4" loading="lazy">
+                    <div class="overlay">
+                        <h4>بورش</h4>
+                        <p>911 Turbo 2025</p>
+                    </div>
+                </div>
+
+                <!-- صورة 5 -->
+                <div class="gallery-item">
+                    <!-- TODO: استبدل src بمسار الصورة الخامسة -->
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23c8c8c8'/%3E%3Ctext x='200' y='155' font-size='18' fill='%23999' text-anchor='middle' font-family='Cairo'%3Eصورة سيارة 5%3C/text%3E%3C/svg%3E" alt="سيارة 5" loading="lazy">
+                    <div class="overlay">
+                        <h4>رنج روفر</h4>
+                        <p>Sport 2025</p>
+                    </div>
+                </div>
+
+                <!-- صورة 6 -->
+                <div class="gallery-item">
+                    <!-- TODO: استبدل src بمسار الصورة السادسة -->
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23c0c0c0'/%3E%3Ctext x='200' y='155' font-size='18' fill='%23999' text-anchor='middle' font-family='Cairo'%3Eصورة سيارة 6%3C/text%3E%3C/svg%3E" alt="سيارة 6" loading="lazy">
+                    <div class="overlay">
+                        <h4>لكزس</h4>
+                        <p>LX600 2025</p>
+                    </div>
+                </div>
+
+                <!-- صورة 7 -->
+                <div class="gallery-item">
+                    <!-- TODO: استبدل src بمسار الصورة السابعة -->
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23b8b8b8'/%3E%3Ctext x='200' y='155' font-size='18' fill='%23999' text-anchor='middle' font-family='Cairo'%3Eصورة سيارة 7%3C/text%3E%3C/svg%3E" alt="سيارة 7" loading="lazy">
+                    <div class="overlay">
+                        <h4>تويوتا</h4>
+                        <p>لاندكروزر 2025</p>
+                    </div>
+                </div>
+
+                <!-- صورة 8 -->
+                <div class="gallery-item">
+                    <!-- TODO: استبدل src بمسار الصورة الثامنة -->
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23b0b0b0'/%3E%3Ctext x='200' y='155' font-size='18' fill='%23999' text-anchor='middle' font-family='Cairo'%3Eصورة سيارة 8%3C/text%3E%3C/svg%3E" alt="سيارة 8" loading="lazy">
+                    <div class="overlay">
+                        <h4>جيب</h4>
+                        <p>جراند شيروكي 2025</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== تواصل معنا ===== -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">تواصل معنا</h2>
+            <p class="section-subtitle">• نحن في انتظارك •</p>
+
+            <!-- 
+                ============================================================
+                تعليمات تخصيص بيانات الاتصال:
+                استبدل جميع الروابط والأرقام بالبيانات الليبية الحقيقية.
+                ابحث عن "TODO" في هذا القسم.
+                ============================================================
+            -->
+            <div class="contact-grid">
+                <!-- واتساب -->
+                <div class="contact-card">
+                    <div class="icon-wrapper icon-whatsapp">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <h3>واتساب</h3>
+                    <!-- TODO: استبدل 00218910000000 برقم واتساب ليبي حقيقي -->
+                    <a href="https://wa.me/218910000000" target="_blank" rel="noopener">00218 91 000 0000</a>
+                    <br>
+                    <a href="https://wa.me/218910000000" target="_blank" rel="noopener" class="btn-small">راسلنا الآن</a>
+                </div>
+
+                <!-- فيسبوك -->
+                <div class="contact-card">
+                    <div class="icon-wrapper icon-facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </div>
+                    <h3>فيسبوك</h3>
+                    <!-- TODO: استبدل # برابط صفحة الفيسبوك -->
+                    <a href="#" target="_blank" rel="noopener">Top Car Libya</a>
+                    <br>
+                    <a href="#" target="_blank" rel="noopener" class="btn-small">تابعنا</a>
+                </div>
+
+                <!-- إنستجرام -->
+                <div class="contact-card">
+                    <div class="icon-wrapper icon-instagram">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                    <h3>إنستجرام</h3>
+                    <!-- TODO: استبدل # برابط حساب الإنستجرام -->
+                    <a href="#" target="_blank" rel="noopener">@topcar_ly</a>
+                    <br>
+                    <a href="#" target="_blank" rel="noopener" class="btn-small">تابعنا</a>
+                </div>
+
+                <!-- أرقام الهواتف -->
+                <div class="contact-card">
+                    <div class="icon-wrapper icon-phone">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <h3>اتصل بنا</h3>
+                    <!-- TODO: أضف أرقام هواتف ليبية حقيقية -->
+                    <div class="info-text">
+                        00218 91 000 0000<br>
+                        00218 92 000 0000
+                    </div>
+                </div>
+
+                <!-- البريد الإلكتروني -->
+                <div class="contact-card">
+                    <div class="icon-wrapper icon-email">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>البريد الإلكتروني</h3>
+                    <!-- TODO: استبدل بالإيميل الحقيقي -->
+                    <a href="mailto:info@topcar.ly">info@topcar.ly</a>
+                </div>
+
+                <!-- خرائط جوجل -->
+                <div class="contact-card">
+                    <div class="icon-wrapper icon-maps">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>موقعنا</h3>
+                    <p class="info-text">طرابلس، طريق المطار</p>
+                    <!-- TODO: استبدل # برابط موقع المعرض على خرائط جوجل -->
+                    <a href="#" target="_blank" rel="noopener" class="btn-small">
+                        <i class="fab fa-google"></i> افتح الخريطة
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>توب كار</h4>
+                    <p>معرض السيارات الفاخرة في ليبيا. نقدم أفضل السيارات بأسعار تنافسية وخدمة عملاء متميزة.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>روابط سريعة</h4>
+                    <a href="#home">الرئيسية</a>
+                    <a href="#gallery">المعرض</a>
+                    <a href="#about">من نحن</a>
+                    <a href="#mission">هدفنا</a>
+                    <a href="#contact">تواصل معنا</a>
+                </div>
+                <div class="footer-col">
+                    <h4>معلومات التواصل</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> طرابلس، ليبيا - طريق المطار</p>
+                    <p><i class="fas fa-phone"></i> 00218 91 000 0000</p>
+                    <p><i class="fas fa-envelope"></i> info@topcar.ly</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© <span id="year"></span> <strong>TOP CAR - توب كار</strong>. جميع الحقوق محفوظة.</p>
+                <p style="margin-top: 0.5rem;">معرض سيارات فاخرة | طرابلس، ليبيا 🇱🇾</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            // تحديث السنة
+            const yearSpan = document.getElementById('year');
+            if (yearSpan) {
+                yearSpan.textContent = new Date().getFullYear();
+            }
+
+            // قائمة الجوال
+            const toggleBtn = document.getElementById('menuToggle');
+            const navLinks = document.getElementById('navLinks');
+            const navItems = navLinks.querySelectorAll('a');
+
+            if (toggleBtn && navLinks) {
+                toggleBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    navLinks.classList.toggle('active');
+                    const icon = toggleBtn.querySelector('i');
+                    if (navLinks.classList.contains('active')) {
+                        icon.classList.remove('fa-bars');
+                        icon.classList.add('fa-times');
+                    } else {
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                });
+
+                // إغلاق عند الضغط على رابط
+                navItems.forEach(link => {
+                    link.addEventListener('click', function() {
+                        navLinks.classList.remove('active');
+                        const icon = toggleBtn.querySelector('i');
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    });
+                });
+            }
+
+            // إغلاق القائمة عند النقر خارجها
+            document.addEventListener('click', function(event) {
+                if (navLinks && navLinks.classList.contains('active') && 
+                    !event.target.closest('header') && 
+                    !event.target.closest('#menuToggle')) {
+                    navLinks.classList.remove('active');
+                    const icon = toggleBtn.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+
+            // تحديث الرابط النشط عند التمرير
+            const sections = document.querySelectorAll('section[id]');
+            window.addEventListener('scroll', function() {
+                let scrollY = window.pageYOffset;
+                
+                sections.forEach(section => {
+                    const sectionHeight = section.offsetHeight;
+                    const sectionTop = section.offsetTop - 150;
+                    const sectionId = section.getAttribute('id');
+                    
+                    if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                        navItems.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === '#' + sectionId) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            });
+        })();
+    </script>
+
+    <!-- 
+        ============================================================
+        📋 دليل التخصيص الكامل - بيانات ليبية:
+        
+        1️⃣ الشعار:
+           • ابحث عن div class="logo-placeholder" في الهيدر
+           • استبدله بـ <img src="مسار_شعارك.png" alt="شعار توب كار">
+        
+        2️⃣ الإيميل (في الشريط العلوي وقسم التواصل):
+           • استبدل info@topcar.ly بإيميلك الحقيقي
+        
+        3️⃣ أرقام الهواتف:
+           • استبدل 00218 91 000 0000 بأرقام ليبية حقيقية
+           • رمز ليبيا: 00218
+        
+        4️⃣ واتساب:
+           • استبدل 218910000000 برقم واتساب ليبي (بدون + أو 00)
+        
+        5️⃣ فيسبوك وإنستجرام:
+           • استبدل # بروابط حساباتك الحقيقية
+        
+        6️⃣ خرائط جوجل:
+           • استبدل # برابط موقع معرضك على Google Maps
+        
+        7️⃣ الصور (8 صور):
+           • استبدل src="data:image/svg..." بمسارات صور سياراتك
+           • عدل أسماء السيارات في overlay حسب الحاجة
+        
+        8️⃣ العنوان:
+           • حدث العنوان في كل الأماكن: طرابلس، طريق المطار
+        ============================================================
+    -->
+</body>
+</html>
